@@ -16,33 +16,33 @@ class UserController{
     //1. Http-request to create a new user
     @Post('create_user')
     @HttpCode(HttpStatus.CREATED)
-    async createUser(@Body() userSaveDto: UserSaveDto): Promise<UserDto>{
+    async createUserRequest(@Body() userSaveDto: UserSaveDto): Promise<UserDto>{
         return await this.service.createUser(userSaveDto);
     }
     //2. Http-request to get all active users:
     @Get()
-    async getActiveUsers(): Promise<UserDto[]>{
+    async getActiveUsersRequest(): Promise<UserDto[]>{
         return await this.service.findAllActiveUsers();
     }
     //3. Http-request to get the information about a user with the specific id
     @Get(':id')
-    async getUserById(@Param('id',ParseIntPipe) id: number): Promise<UserDto>{
+    async getUserByIdRequest(@Param('id',ParseIntPipe) id: number): Promise<UserDto>{
         return await this.service.findUserById(id);
     }
     //4. to delete user with a specific id:
     @Delete(':id/delete_user')
     @HttpCode(HttpStatus.NO_CONTENT)
-    async deleteUserById(@Param('id',ParseIntPipe) id: number): Promise<void>{
+    async deleteUserByIdRequest(@Param('id',ParseIntPipe) id: number): Promise<void>{
         await this.service.deleteById(id);
     }
     //to restore an unactive user:
     @Put(':id/restore_user')
     @HttpCode(HttpStatus.NO_CONTENT)
-    async restoreUserById(@Param('id',ParseIntPipe) id: number): Promise<void>{
+    async restoreUserByIdRequest(@Param('id',ParseIntPipe) id: number): Promise<void>{
         await this.service.restoreById(id);
     }
     @Put(':idUser/book_room/:idRoom')
-    async bookAndAssignRoomToUser(
+    async bookAndAssignRoomToUserRequest(
         @Param('idUser',ParseIntPipe) idUser: number,
         @Param('idRoom',ParseIntPipe) idRoom: number,
     ): Promise<UserDto>{
@@ -59,7 +59,7 @@ class UserController{
     }
     @Put(':idUser/cancel_reservation')
     @HttpCode(HttpStatus.NO_CONTENT)
-    async cancelReservation(
+    async cancelReservationRequest(
         @Param('idUser',ParseIntPipe) idUser: number
     ): Promise<void>{
         const userEntity: User = await this.service.findEntityById(idUser);

@@ -16,26 +16,26 @@ class RoomController{
     //1. request to make a new entry:
     @Post('create_room')
     @HttpCode(HttpStatus.CREATED)
-    async createRoom(@Body() roomSaveDto: RoomSaveDto): Promise<RoomDto>{
+    async createRoomRequest(@Body() roomSaveDto: RoomSaveDto): Promise<RoomDto>{
         return await this.service.createRoom(roomSaveDto);
     }
 
     //2. request to get all available rooms:
     @Get()
-    async getAllAvailableRooms(): Promise<RoomDto[]>{
+    async getAllAvailableRoomsRequest(): Promise<RoomDto[]>{
         return await this.service.findAvailableRooms();
     }
 
     //3. request to get a room with id:
     @Get(':id')
-    async getRoomById(@Param('id',ParseIntPipe) id: number): Promise<RoomDto>{
+    async getRoomByIdRequest(@Param('id',ParseIntPipe) id: number): Promise<RoomDto>{
         return await this.service.findRoomById(id);
     }
 
     //4. request to update the property pricePerNight:
     @Put(':id/update_price')
     @HttpCode(HttpStatus.NO_CONTENT)
-    async updatePriceByUserId(
+    async updatePriceByUserIdRequest(
         @Param('id',ParseIntPipe) id: number,
         @Body() roomUpdateDto: RoomUpdateDto,
     ): Promise<void>{

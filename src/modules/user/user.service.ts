@@ -30,6 +30,7 @@ class UserService{
             throw new Error(`The user with id ${id} is not in the database`);
         }
         return entity;
+        
     }
     async findUserById(id: number): Promise<UserDto>{
         return this.userMapper.mapEntityToDto(await this.findEntityById(id));
