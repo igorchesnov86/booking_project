@@ -1,4 +1,4 @@
-import { IsEmail, IsString, IsStrongPassword, Length, Matches, MaxLength } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsString, IsStrongPassword, Length, Matches, MaxLength } from 'class-validator';
 export class UserSaveDto{
     @IsString()
     @Length(2,30)
@@ -8,6 +8,7 @@ export class UserSaveDto{
     name: string;
     @IsEmail()
     email: string;
+    @IsString()
     @MaxLength(20)
     @IsStrongPassword({
         minLength:12,
@@ -17,6 +18,9 @@ export class UserSaveDto{
         minSymbols:1,
     })
     password: string;
-    @Matches(/^\+\d+$/,{message: "The phone number is not valid"})
+    @IsNotEmpty()
+    @IsString()
+    @MaxLength(16)
+    @Matches(/^\+[1-9]\d+$/,{message: "The phone number is not valid"})
     phone: string;
 }

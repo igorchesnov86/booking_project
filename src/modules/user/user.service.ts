@@ -7,7 +7,7 @@ import { UserMapper } from './dto/user.mapper.js';
 import { Room } from '../room/room.entity.js';
 import { NotFoundError } from 'rxjs';
 
-@Injectable({scope:Scope.DEFAULT})
+@Injectable()
 
 class UserService{
     constructor(
@@ -33,13 +33,7 @@ class UserService{
 
         
         return entity;
-        // if (!entity) {
-        //     throw new NotFoundException(`The user with id ${id} is not in the database`);
-        // }
-        // if (!entity.active){
-        //     throw new NotFoundException(`The user with id ${id} has been deleted.`)
-        // }
-        // return entity;
+
         
     }
     async findUserById(id: number): Promise<UserDto>{
