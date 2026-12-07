@@ -1,11 +1,13 @@
 import {Controller,Body,Get,Post,Put,Delete,Param,HttpCode,HttpStatus,
-    ParseIntPipe, ParseEnumPipe} from '@nestjs/common';
+    ParseIntPipe, ParseEnumPipe,
+    HttpException} from '@nestjs/common';
 import { UserService } from './user.service.js';
 import { UserSaveDto } from './dto/requests/user.save-dto.js';
 import { UserDto } from './dto/responses/user.dto.js';
 import { RoomService } from '../room/room.service.js';
 import { Room } from '../room/room.entity.js';
 import { User } from './user.entity.js';
+import { NotFoundError } from 'rxjs';
 //http://local_host:3000/user
 @Controller('user')
 class UserController{
@@ -23,11 +25,13 @@ class UserController{
     @Get()
     async getActiveUsersRequest(): Promise<UserDto[]>{
         return await this.service.findAllActiveUsers();
-    }
+    } 
     //3. Http-request to get the information about a user with the specific id
     @Get(':id')
     async getUserByIdRequest(@Param('id',ParseIntPipe) id: number): Promise<UserDto>{
+        
         return await this.service.findUserById(id);
+        
     }
     //4. to delete user with a specific id:
     @Delete(':id/delete_user')
@@ -62,12 +66,9 @@ class UserController{
     async cancelReservationRequest(
         @Param('idUser',ParseIntPipe) idUser: number
     ): Promise<void>{
-        const userEntity: User = await this.service.findEntityById(idUser);
-        if(!userEntity.room){
-            throw new Error(`The user with id ${idUser} has no revervation.`);
-        }
-        await this.roomService.setRoomFrei(userEntity.room.id);
-        await this.service.setRoomToNull(idUser);
+        const roomId: number = await this.service.setRoomToNull(idUser);
+        await this.roomService.setRoomFrei(roomId);
+        
     }
 }
 export {UserController};
